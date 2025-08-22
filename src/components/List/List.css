@@ -1,0 +1,272 @@
+/* src/components/List/List.css */
+
+.list-container {
+  background-color: rgba(36, 42, 66, 0.9);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  min-width: 272px;
+  max-width: 272px;
+  flex-shrink: 0;
+  height: fit-content;
+  cursor: grab;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.list-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.list-container--dragging {
+  opacity: 0.7;
+  transform: rotate(3deg);
+  cursor: grabbing;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.list-container--collapsed {
+  height: auto;
+  min-width: 150px;
+  max-width: 150px;
+  padding: 16px;
+}
+
+.list__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  height: 40px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.list__header:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.list-container--collapsed .list__header {
+  flex-direction: column;
+  text-align: center;
+  gap: 4px;
+  height: auto;
+  padding: 8px;
+  overflow: auto;
+}
+
+.list-container--collapsed .list__title {
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  margin: 0;
+  font-size: 14px;
+}
+
+.list__options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.list__options:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.list-container--collapsed .list__options {
+  transform: rotate(90deg);
+  gap: 4px;
+}
+
+.card-count {
+  font-size: 12px;
+  color: #a0a6b7;
+  font-weight: 500;
+  background-color: rgba(160, 166, 183, 0.2);
+  padding: 2px 6px;
+  border-radius: 12px;
+  min-width: 16px;
+  text-align: center;
+}
+
+.list__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e2e4e6;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* Remove gap since cards have their own margin */
+  margin-bottom: 8px;
+  min-height: 20px;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.list__cards--drag-over {
+  background-color: rgba(26, 113, 200, 0.1);
+  border: 2px dashed #1a71c8;
+}
+
+.list__cards:empty::before {
+  content: "Drop cards here";
+  color: #a0a6b7;
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.list__cards--drag-over:empty::before {
+  opacity: 1;
+}
+
+.list__footer {
+  padding: 0 8px;
+}
+
+.add-card-button--empty {
+  background-color: transparent;
+  border: none;
+  color: #a0a6b7;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 12px;
+  width: 100%;
+  text-align: left;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-card-button--empty::before {
+  content: "+";
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.add-card-button--empty:hover {
+  background-color: rgba(76, 84, 110, 0.5);
+  color: #fff;
+}
+
+.add-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-card-textarea {
+  width: 100%;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background-color: #e2e4e6;
+  resize: vertical;
+  min-height: 60px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.add-card-textarea:focus {
+  outline: none;
+  border-color: #1a71c8;
+}
+
+.add-card-textarea::placeholder {
+  color: #8c8c8c;
+}
+
+.add-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-card-button {
+  background-color: #1a71c8;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-card-button:hover {
+  background-color: #1664b4;
+}
+
+.add-card-button:active {
+  background-color: #145a9e;
+}
+
+.close-icon {
+  color: #a0a6b7;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.close-icon:hover {
+  background-color: rgba(160, 166, 183, 0.2);
+  color: #fff;
+}
+
+/* Font Awesome fallback for ellipsis */
+.fa-ellipsis-h::before {
+  content: "⋯";
+  font-family: inherit;
+  font-style: normal;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .list-container {
+    min-width: 250px;
+    max-width: 250px;
+  }
+  
+  .list-container--collapsed {
+    min-width: 120px;
+    max-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .list-container {
+    min-width: 220px;
+    max-width: 220px;
+  }
+}

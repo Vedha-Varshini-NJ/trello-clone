@@ -1,0 +1,14 @@
+/* src/App.css */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.app-content-gradient {
+  background: linear-gradient(135deg, #564389 0%, #9e5082 100%);
+  min-height: calc(100vh - 96px); /* Adjust height to fill space between nav and footer */
+}

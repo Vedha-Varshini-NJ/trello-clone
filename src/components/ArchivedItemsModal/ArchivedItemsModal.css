@@ -1,0 +1,88 @@
+/* src/components/ArchivedItemsModal/ArchivedItemsModal.css */
+
+.archived-modal .ant-modal-content {
+  background-color: #2d334e;
+  color: #fff;
+}
+
+.archived-modal .ant-modal-header {
+  background-color: #2d334e;
+  border-bottom: 1px solid #3b425e;
+}
+
+.archived-modal .ant-modal-title {
+  color: #fff;
+}
+
+.archived-item {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid #3b425e;
+  background-color: #131729;
+  color: #d2d6e2;
+}
+
+.archived-item.selected {
+  border: 1px solid orange;
+  border-radius: 4px;
+}
+
+.item-text {
+  flex: 1;
+  margin-left: 8px;
+}
+
+.action-link {
+  color: #fff;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+.action-link:hover {
+  text-decoration: underline;
+}
+
+.action-icon {
+  color: #fff;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+.action-icon:hover {
+  color: #ff4d4f;
+}
+
+.list-actions {
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.bulk-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.circle-checkbox .ant-checkbox-inner {
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+}
+
+.circle-checkbox .ant-checkbox-checked .ant-checkbox-inner::after {
+  transform: rotate(45deg) scale(1) translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-top: 0;
+  border-left: 0;
+  width: 5px;
+  height: 10px;
+  background: transparent;
+}
+
+h4 {
+  color: #fff;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
